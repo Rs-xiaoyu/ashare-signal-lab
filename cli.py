@@ -1,19 +1,19 @@
 """Command line interface.
 
-  python -m ashare_signal_lab sample examples/sample.csv
-  python -m ashare_signal_lab report data.csv --out report.md
-  python -m ashare_signal_lab score data.csv
+  python3 cli.py sample sample.csv
+  python3 cli.py report data.csv --out report.md
+  python3 cli.py score data.csv
 """
 from __future__ import annotations
 
 import argparse
 import sys
 
-from .backtest import BacktestConfig, run_backtest
-from .data import load_csv, write_csv
-from .report import render_report
-from .sample import generate_sample
-from .signals import score_latest
+from backtest import BacktestConfig, run_backtest
+from data import load_csv, write_csv
+from report import render_report
+from sample import generate_sample
+from signals import score_latest
 
 
 def main(argv: list[str] | None = None) -> int:

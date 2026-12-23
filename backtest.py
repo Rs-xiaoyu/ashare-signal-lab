@@ -7,9 +7,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .data import Bar
-from .indicators import max_drawdown, pct_change, sharpe_ratio
-from .signals import score_series
+from data import Bar
+from indicators import max_drawdown, pct_change, sharpe_ratio
+from signals import score_series
 
 
 @dataclass

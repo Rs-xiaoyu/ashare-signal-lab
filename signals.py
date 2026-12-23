@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .data import Bar
-from .indicators import pct_change, sma, volatility, volume_ratio
+from data import Bar
+from indicators import pct_change, sma, volatility, volume_ratio
 
 
 @dataclass

@@ -12,10 +12,9 @@
 ## 开发 / Development
 
 ```bash
-export PYTHONPATH=src
-python3 -m unittest discover -s tests -v
-python3 -m ashare_signal_lab sample examples/sample.csv
-python3 -m ashare_signal_lab report examples/sample.csv --simulated --out examples/sample-report.md
+python3 -m unittest test_lab -v
+python3 cli.py sample sample.csv
+python3 cli.py report sample.csv --simulated --out sample-report.md
 ```
 
 提交前请确保测试全部通过，并为新功能补单元测试。Please add tests for new features and make sure the suite passes.

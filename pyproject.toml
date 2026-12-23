@@ -11,8 +11,5 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = []
 
-[project.scripts]
-ashare-signal-lab = "ashare_signal_lab.cli:main"
-
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+py-modules = ["cli", "data", "indicators", "signals", "backtest", "report", "sample"]

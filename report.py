@@ -1,9 +1,9 @@
 """Markdown review report （复盘报告） generation."""
 from __future__ import annotations
 
-from .backtest import BacktestResult
-from .data import Bar
-from .signals import Signal
+from backtest import BacktestResult
+from data import Bar
+from signals import Signal
 
 RISK_NOTICE = (
     "> ⚠️ 风险提示：本工具仅供学习与研究，信号与回测结果不构成任何投资建议；"

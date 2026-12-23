@@ -22,22 +22,21 @@ A zero-dependency, auditable lab for A-share daily-bar signal scoring and backte
 
 ```bash
 cd ashare-signal-lab
-export PYTHONPATH=src
 
 # 1) 生成模拟示例数据（非真实行情）
-python3 -m ashare_signal_lab sample examples/sample.csv
+python3 cli.py sample sample.csv
 
 # 2) 看最新信号评分
-python3 -m ashare_signal_lab score examples/sample.csv
+python3 cli.py score sample.csv
 
 # 3) 回测并生成复盘报告
-python3 -m ashare_signal_lab report examples/sample.csv --simulated --out examples/sample-report.md
+python3 cli.py report sample.csv --simulated --out sample-report.md
 ```
 
 用自己的数据：准备同样格式的 CSV（可从行情软件导出日线），把路径换掉即可。参数示例：
 
 ```bash
-python3 -m ashare_signal_lab report my-data.csv --cash 200000 --position 0.3 \
+python3 cli.py report my-data.csv --cash 200000 --position 0.3 \
     --entry 75 --exit 45 --stop-loss 0.05 --out report.md
 ```
 
@@ -61,15 +60,17 @@ python3 -m ashare_signal_lab report my-data.csv --cash 200000 --position 0.3 \
 ## 测试 / Tests
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest test_lab -v
 ```
 
 ## 目录 / Layout
 
 ```
-src/ashare_signal_lab/   data / indicators / signals / backtest / report / sample / cli
-tests/                   unit tests
-examples/                simulated sample data + sample report
+cli.py                   命令行入口（sample / score / report）
+data.py indicators.py signals.py backtest.py report.py sample.py
+test_lab.py              unit tests
+sample.csv sample-report.md   simulated sample data + sample report
+generate_sample.py       regenerate the simulated example
 ```
 
 ## 参与贡献 / Contributing

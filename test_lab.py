@@ -4,14 +4,14 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ashare_signal_lab.backtest import BacktestConfig, run_backtest
-from ashare_signal_lab.data import Bar, load_csv, write_csv
-from ashare_signal_lab.indicators import max_drawdown, sharpe_ratio, sma, volume_ratio
-from ashare_signal_lab.report import render_report
-from ashare_signal_lab.sample import generate_sample
-from ashare_signal_lab.signals import score_latest, score_series
+from backtest import BacktestConfig, run_backtest
+from data import Bar, load_csv, write_csv
+from indicators import max_drawdown, sharpe_ratio, sma, volume_ratio
+from report import render_report
+from sample import generate_sample
+from signals import score_latest, score_series
 
 
 def make_bars(closes, volumes=None):

@@ -8,7 +8,7 @@ from __future__ import annotations
 import random
 from datetime import date, timedelta
 
-from .data import Bar
+from data import Bar
 
 
 def generate_sample(days: int = 250, seed: int = 42,
