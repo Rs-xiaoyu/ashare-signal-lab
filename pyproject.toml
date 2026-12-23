@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ashare-signal-lab"
+version = "0.1.0"
+description = "Auditable A-share daily-bar signal scoring and backtesting lab (research only, not investment advice)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+ashare-signal-lab = "ashare_signal_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
